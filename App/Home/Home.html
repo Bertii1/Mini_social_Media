@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Feed - MiniSocial</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        header {
+            background-color: #3b5998;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        .post {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin-right: 10px;
+        }
+        .post-username {
+            font-weight: bold;
+        }
+        .post-content {
+            margin-bottom: 15px;
+        }
+        .post-actions {
+            display: flex;
+            gap: 15px;
+        }
+        .post-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: #65676b;
+        }
+        .post-actions button:hover {
+            color: #1877f2;
+        }
+        .create-post {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .create-post textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+            margin-bottom: 10px;
+            height: 80px;
+        }
+        .create-post button {
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MiniSocial</h1>
+        <nav>
+            <a href="feed.html">Home</a>
+            <a href="profile.html">Profilo</a>
+            <a href="login.html">Esci</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="create-post">
+            <textarea placeholder="Cosa stai pensando?"></textarea>
+            <button>Pubblica</button>
+        </div>
+
+        <div class="post">
+            <div class="post-header">
+                <div class="post-avatar"></div>
+                <div class="post-username">Mario Rossi</div>
+            </div>
+            <div class="post-content">
+                Buongiorno a tutti! Oggi è una bellissima giornata ☀️
+            </div>
+            <div class="post-actions">
+                <button>👍 Mi piace</button>
+                <button>💬 Commenta</button>
+                <button>🔁 Condividi</button>
+            </div>
+        </div>
+
+        <div class="post">
+            <div class="post-header">
+                <div class="post-avatar"></div>
+                <div class="post-username">Anna Bianchi</div>
+            </div>
+            <div class="post-content">
+                Appena finito di leggere un libro fantastico! Lo consiglio a tutti 📚
+            </div>
+            <div class="post-actions">
+                <button>👍 Mi piace</button>
+                <button>💬 Commenta</button>
+                <button>🔁 Condividi</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

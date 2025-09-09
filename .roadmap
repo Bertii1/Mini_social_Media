@@ -13,8 +13,7 @@
 
 ### Giorni 3-4
 
-* Implementa **registrazione e login** con hash password (bcrypt).
-* Aggiungi sistema di **sessione o JWT token** per autenticazione.
+* Implementa **registrazione e login** con hash password (bcrypt).* Aggiungi sistema di **sessione o JWT** per autenticazione.
 * Testa con Postman o curl.
 
 ### Giorno 5
@@ -113,17 +112,5 @@
   * Funzionalità supportate.
   * Screenshot.
 * Se vuoi, deploy su **Heroku/Render/railway.app** per mostrarlo online.
-
----
-
-✅ **Risultato finale dopo 3 settimane**:
-Un **mini social network funzionante** con:
-
-* Registrazione/login utenti
-* Creazione post e commenti
-* Like
-* Feed aggiornato in tempo reale
-* Notifiche in tempo reale
-* UI presentabile e condivisibile su GitHub
 
 ---

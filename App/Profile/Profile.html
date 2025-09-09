@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Profilo - MiniSocial</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        header {
+            background-color: #3b5998;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .profile-header {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #888;
+        }
+        .profile-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .profile-bio {
+            color: #65676b;
+            margin-bottom: 20px;
+        }
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #65676b;
+        }
+        .profile-posts {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .post {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .post:last-child {
+            border-bottom: none;
+        }
+        .post-content {
+            margin: 10px 0;
+        }
+        .post-date {
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MiniSocial</h1>
+        <nav>
+            <a href="../Home/Home.html">Home</a>
+            <a href="../Profile/Profile.html">Profilo</a>
+            <a href="../login/login.html">Esci</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-name">Mario Rossi</div>
+            <div class="profile-bio">Appassionato di viaggi, fotografia e caffè ☕️</div>
+            <div class="profile-stats">
+                <div class="stat">
+                    <div class="stat-number">128</div>
+                    <div class="stat-label">Post</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">456</div>
+                    <div class="stat-label">Follower</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">320</div>
+                    <div class="stat-label">Following</div>
+                </div>
+            </div>
+            <button style="background-color: #1877f2; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer;">Modifica Profilo</button>
+        </div>
+
+        <div class="profile-posts">
+            <h3>I tuoi post</h3>
+            <div class="post">
+                <div class="post-content">Prima neve dell'anno! ⛄️</div>
+                <div class="post-date">2 giorni fa</div>
+            </div>
+            <div class="post">
+                <div class="post-content">Weekend a Venezia 🛶</div>
+                <div class="post-date">1 settimana fa</div>
+            </div>
+            <div class="post">
+                <div class="post-content">Buon compleanno a me! 🎉</div>
+                <div class="post-date">3 settimane fa</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
