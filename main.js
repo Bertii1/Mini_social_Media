@@ -44,36 +44,60 @@ app.get("/feed", (req, res) => {
   res.redirect("./App/Home/Home.html")
 });
 
-app.get("/signToken", (req,res) =>{
-  let username = req.header("username")
-  let token = generateToken(username)
-  return res.json({ key: token })
-  ////////////////////////////////////////////////////////////////
-  function generateToken(username) {
-    return jwt.sign({username},env.TOKEN_SECRET,{expiresIn : "24h"})
+// Utility function to generate JWT tokens
+function generateToken(username) {
+  return jwt.sign({ username }, env.TOKEN_SECRET, { expiresIn: "24h" });
+}
+
+app.get("/signToken", (req, res) => {
+  const username = req.header("username");
+
+  if (!username) {
+    return res.status(400).json({ error: "Username header is required" });
   }
+
+  const token = generateToken(username);
+  return res.json({ key: token });
 })
 
-app.post("/signUp", (req,res) => {
-  let NewUser = req.body
-  const HASH = HashPswd(NewUser.password)
+// Utility function to hash passwords using bcrypt with promises
+async function hashPassword(password, saltRounds) {
+  return new Promise((resolve, reject) => {
+    bcrypt.hash(password, saltRounds, (err, hash) => {
+      if (err) reject(err);
+      else resolve(hash);
+    });
+  });
+}
 
-  const QUERY = `INSERT INTO db.USERS (id, username, password, PFP_URL) VALUES(0,${NewUser.username}, '${HASH}', '');`
+app.post("/signUp", async (req, res) => {
+  try {
+    const { username, password } = req.body;
 
-  try{
-    const [results,fields] = con.query(QUERY);
+    // Validate input
+    if (!username || !password) {
+      return res.status(400).json({ error: "Username and password are required" });
+    }
 
-    console.log(results)
-    console.log(fields)
-  } catch (err){
-    console.log(err)
-  }
+    // Hash the password securely
+    const hashedPassword = await hashPassword(password, parseInt(env.SALT));
 
-  async function HashPswd(pswd){
-    bcrypt.hash(pswd,env.SALT,(err,hash) =>{
-      if(err) throw err 
-      return hash
-    })
+    // Use parameterized query to prevent SQL injection
+    const query = "INSERT INTO db.USERS (id, username, password, PFP_URL) VALUES (0, ?, ?, '')";
+    const [results] = await con.promise().query(query, [username, hashedPassword]);
+
+    console.log("User created successfully:", results.insertId);
+    res.status(200).json({ success: true, message: "User created successfully" });
+
+  } catch (err) {
+    console.error("SignUp error:", err);
+
+    // Handle duplicate username error
+    if (err.code === 'ER_DUP_ENTRY') {
+      return res.status(409).json({ error: "Username already exists" });
+    }
+
+    res.status(500).json({ error: "Failed to create user" });
   }
 })
 

@@ -31,20 +31,21 @@ document.addEventListener("DOMContentLoaded", () => {
     return await response.json(); // restituisce { key: "..." }
   }
   //////////////////////////////////////////
-  async function signUp(username,password){
-    const response = await fetch("/signUp",{
-      method:"POST",
-      body: JSON.stringify(`{
-        username:${username},
-        password:${password}
-        }`)
+  async function signUp(username, password) {
+    const response = await fetch("/signUp", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        username: username,
+        password: password
+      })
     });
-    return response
+    return response;
   }
 });
 
 function arePasswordsEqual(password, confirm_password) {
-  if (password === confirm_password) {
-    return true;
-  } else return false;
+  return password === confirm_password;
 }
